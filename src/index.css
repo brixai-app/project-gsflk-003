@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #F9F7F6;
+  --color-bg-rgb: 249, 247, 246;
+  --color-surface: #FFFFFF;
+  --color-surface-rgb: 255, 255, 255;
+  --color-surface-hover: #FBFAF9;
+  --color-surface-hover-rgb: 251, 250, 249;
+  --color-border: #E6E0DD;
+  --color-border-rgb: 230, 224, 221;
+  --color-text-primary: #3E3E3E;
+  --color-text-primary-rgb: 62, 62, 62;
+  --color-text-muted: #7A7A7A;
+  --color-text-muted-rgb: 122, 122, 122;
+  --color-accent: #00796B;
+  --color-accent-rgb: 0, 121, 107;
+  --color-accent-hover: #00695C;
+  --color-accent-hover-rgb: 0, 105, 92;
+  --color-accent-text: #ffffff;
+  --radius-theme: 16px;
+  --font-heading: 'Bodoni Moda', sans-serif;
+  --font-body: 'Lora', sans-serif;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    background-image: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(var(--color-accent-rgb), 0.06), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
