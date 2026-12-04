@@ -17,7 +17,7 @@ export function App() {
             },
           }}
         />
-        <main className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
+        <main className="mx-auto flex min-h-screen max-w-6xl items-stretch px-4 py-2 md:px-6 md:py-3">
           <Routes>
             <Route path="/" element={<HomePage />} />
           </Routes>

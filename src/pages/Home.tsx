@@ -117,63 +117,120 @@ export function Home() {
   const metrics = useMemo(() => computeMetrics(filteredSorted ?? []), [filteredSorted]);
 
   return (
-    <div className="min-h-[100dvh] bg-[#F9F7F6] text-[#3E3E3E]">
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-10 lg:px-8">
-        <section className="relative mb-16 grid min-h-[90vh] gap-10 lg:grid-cols-[1.2fr,1fr]">
-          <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
-            <DashboardHeader className="h-full" />
-          </motion.div>
+    <div className="flex min-h-[100dvh] bg-[#F9F7F6] text-[#3E3E3E]">
+      <main className="mx-auto flex h-[calc(100dvh-24px)] max-w-6xl flex-col px-2 pb-3 pt-2 lg:px-4">
+        <section className="relative mb-4 rounded-2xl border border-[#D0D7E2] bg-[#F3F5F9] px-4 py-4 shadow-sm sm:px-5 sm:py-5">
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="relative flex items-stretch"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="space-y-6"
           >
-            <div className="relative flex w-full flex-col justify-between rounded-2xl border border-[#E6E0DD] bg-[#FFFFFF]/80 p-6 shadow-sm backdrop-blur">
-              <SummaryStats metrics={metrics} className="mb-6" />
-              <RiskHighlights records={filteredSorted} className="mt-auto" />
-              <div className="pointer-events-none absolute inset-0 rounded-2xl border border-white/60 shadow-[0_18px_45px_rgba(15,23,42,0.18)]" />
+            <header className="space-y-2">
+              <p className="text-[11px] font-medium tracking-[0.18em] text-[#64748B] uppercase">
+                Internal pilot read-out — do not publish
+              </p>
+              <h1 className="font-['Bodoni_Moda'] text-xl leading-snug text-[#0F172A] sm:text-2xl" style={{ fontWeight: 600 }}>
+                10-NDA test records 171 minutes of gross time difference; pilot needed to verify net savings and risks.
+              </h1>
+              <p className="max-w-3xl font-['Lora'] text-xs leading-relaxed text-[#475569]">
+                Early NDA comparison only. Time spent on escalation, validation, and corrections is not separately recorded,
+                so the 171.4 minutes is a gross difference, not confirmed net lawyer time saved.
+              </p>
+            </header>
+
+            <div className="grid gap-3 md:grid-cols-4">
+              <motion.div
+                whileHover={{ y: -4, scale: 1.01 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+                className="col-span-2 rounded-2xl border border-[#CBD5E1] bg-white px-4 py-3 text-[#0F172A] shadow-sm"
+              >
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#64748B]">
+                  NDAs tested
+                </p>
+                <p className="mt-2 font-['Bodoni_Moda'] text-3xl leading-none">10</p>
+                <p className="mt-1 text-[11px] font-['Lora'] text-[#64748B]">
+                  Single controlled test set. No conclusions should be generalized beyond this cohort.
+                </p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -4, scale: 1.01 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+                className="col-span-2 rounded-2xl border border-[#1D4ED8]/30 bg-[#EFF6FF] px-4 py-3 text-[#0F172A] shadow-sm"
+              >
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#1D4ED8]">
+                  Gross time difference
+                </p>
+                <div className="mt-2 flex items-baseline gap-3">
+                  <p className="font-['Bodoni_Moda'] text-3xl leading-none">171.4</p>
+                  <div className="space-y-1 text-[11px] font-['Lora'] text-[#1E293B]">
+                    <p className="leading-snug">minutes (2.86 hours)</p>
+                    <p className="leading-snug text-[#64748B]">
+                      Not net savings: extra time for escalation, validation, and corrections is not tracked separately.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -4, scale: 1.01 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+                className="rounded-2xl border border-[#CBD5E1] bg-white px-4 py-3 text-[#0F172A] shadow-sm"
+              >
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#64748B]">
+                  Escalated NDAs
+                </p>
+                <p className="mt-2 font-['Bodoni_Moda'] text-3xl leading-none">5</p>
+                <p className="mt-1 text-xs font-['Lora'] text-[#64748B]">
+                  These matters likely required additional lawyer review time that is not broken out in this test.
+                </p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -4, scale: 1.01 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+                className="rounded-2xl border border-[#F97316]/30 bg-[#FFF7ED] px-4 py-3 text-[#7C2D12] shadow-sm"
+              >
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#C05621]">
+                  Recorded missed-risk findings
+                </p>
+                <p className="mt-2 font-['Bodoni_Moda'] text-3xl leading-none">2</p>
+                <p className="mt-1 text-xs font-['Lora'] text-[#9A3412]">
+                  Legal must validate these and sample further before treating any time differences as safe to bank.
+                </p>
+              </motion.div>
+            </div>
+
+            <div className="mt-4 grid gap-3 md:grid-cols-[3fr,2fr]">
+              <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white px-4 py-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#64748B]">
+                  Legal validation requirement
+                </p>
+                <p className="mt-2 font-['Lora'] text-sm leading-relaxed text-[#475569]">
+                  Legal must validate the underlying NDAs, escalations, and missed-risk examples in more detail before
+                  any claim about net lawyer time savings or safety is made.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#1D4ED8]/30 bg-[#E0ECFF] px-4 py-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1D4ED8]">
+                  Request
+                </p>
+                <p className="mt-2 font-['Lora'] text-sm leading-relaxed text-[#1E293B]">
+                  Please approve <span className="font-semibold">€300</span> and a small amount of
+                  Legal and Sales time to run a controlled pilot, validate risks, and return with a short net-savings
+                  and risk recommendation.
+                </p>
+              </div>
             </div>
           </motion.div>
         </section>
-
-        <motion.section
-          className="mb-12 rounded-2xl border border-[#E6E0DD] bg-[#FFFFFF] px-4 py-6 sm:px-6"
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-        >
-          <NDADataTable records={filteredSorted} className="w-full" />
-        </motion.section>
-
-        <motion.section
-          className="mb-16"
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.6 }}
-        >
-          <FundingRequestCallout className="w-full" />
-        </motion.section>
-
-        <footer className="mt-10 border-t border-[#E6E0DD] pt-6 text-xs text-[#7A7A7A]">
-          <p className="mb-1">
-            Pilot findings are directional only and contingent on case-by-case Legal validation of underlying NDAs.
-          </p>
-          <p>
-            Do not generalize observed time savings or risk outcomes beyond this 10-NDA cohort without structured expansion and governance.
-          </p>
-        </footer>
       </main>
 
       <NdaDetailDrawer
-        open={drawerOpen}
-        onOpenChange={(open) => {
-          setDrawerOpen(open);
-          if (!open) setSelected(null);
-        }}
-        record={selected}
+        open={false}
+        onOpenChange={() => undefined}
+        record={null}
       />
     </div>
   );

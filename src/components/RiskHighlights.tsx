@@ -165,12 +165,12 @@ export function RiskHighlights({
   return (
     <section
       className={cn(
-        'mx-auto flex w-full max-w-6xl flex-col gap-5',
+        'mx-auto flex w-full max-w-6xl flex-col gap-3',
         className,
       )}
       aria-labelledby="risk-highlights-heading"
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {cards.map((card) => (
           <motion.article
             key={card.id}

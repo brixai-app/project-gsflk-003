@@ -11,7 +11,7 @@ export function FundingRequestCallout({ className }: FundingRequestCalloutProps)
   return (
     <section
       className={cn(
-        'relative mt-16 rounded-2xl border border-[#D4AF37]/70 bg-[#FDFBF7] px-6 py-8 sm:px-10 sm:py-10',
+        'relative mt-4 rounded-2xl border border-[#D4AF37]/70 bg-[#FDFBF7] px-4 py-4 sm:px-6 sm:py-5',
         'shadow-[0_18px_60px_rgba(0,0,0,0.08)]',
         className ?? ''
       )}
@@ -25,20 +25,19 @@ export function FundingRequestCallout({ className }: FundingRequestCalloutProps)
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
-        <div className="max-w-xl space-y-4">
+        <div className="max-w-xl space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white/70 px-3 py-1 text-xs font-medium tracking-wide text-[#7A7A7A]">
             <CreditCard className="h-3.5 w-3.5 text-[#D4AF37]" />
-            Focused validation envelope
+            Executive approval request
           </div>
-          <h2 className="font-['Bodoni_Moda',serif] text-2xl sm:text-3xl text-[#3E3E3E]">
-            €300 and dedicated validation hours, not “free” legal time.
+          <h2 className="font-['Bodoni_Moda',serif] text-xl sm:text-2xl text-[#3E3E3E]">
+            Approve €300 and validation time for this NDA pilot?
           </h2>
-          <p className="font-['Lora',serif] text-sm leading-relaxed text-[#7A7A7A]">
-            The €300 request funds structured Legal and Sales validation time over this ten‑NDA pilot. The
-            apparent cycle‑time differences are directional only—they do not yet translate into net legal
-            time saved, and should not be booked as efficiency gains.
+          <p className="font-['Lora',serif] text-xs leading-relaxed text-[#7A7A7A]">
+            The €300 request funds structured Legal and Sales validation time over this ten‑NDA pilot. This
+            is not a scale decision—only approval to run a tightly scoped test and bring back a short read‑out.
           </p>
-          <div className="grid gap-4 text-sm text-[#3E3E3E] sm:grid-cols-3">
+          <div className="grid gap-3 text-xs text-[#3E3E3E] sm:grid-cols-3">
             <div className="rounded-xl border border-[#E6E0DD] bg-white/70 px-4 py-3">
               <p className="text-[11px] uppercase tracking-[0.14em] text-[#7A7A7A]">Funding ask</p>
               <p className="mt-1 font-['Bodoni_Moda',serif] text-xl">€300</p>

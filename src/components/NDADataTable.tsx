@@ -115,9 +115,9 @@ export function NDADataTable({ records = mockData ?? [], className = '' }: NDADa
 
   return (
     <>
-      <section className={cn('mt-10 rounded-2xl border border-[#E6E0DD] bg-[#FFFFFF]/80 backdrop-blur-sm shadow-sm', className ?? '')}>
-        <div className="flex items-center justify-between border-b border-[#E6E0DD] px-6 py-4">
-          <div className="flex flex-col gap-1">
+      <section className={cn('mt-2 flex-1 rounded-2xl border border-[#E6E0DD] bg-[#FFFFFF]/80 backdrop-blur-sm shadow-sm', className ?? '')}>
+        <div className="flex items-center justify-between border-b border-[#E6E0DD] px-3 py-2.5">
+          <div className="flex flex-col gap-0.5">
             <h2 className="font-[\'Bodoni Moda\',serif] text-lg font-semibold tracking-tight text-[#3E3E3E]">
               Pilot NDA review ledger
             </h2>
@@ -168,7 +168,7 @@ export function NDADataTable({ records = mockData ?? [], className = '' }: NDADa
             </DropdownMenu.Content>
           </DropdownMenu.Root>
         </div>
-        <div className="max-h-[460px] overflow-hidden">
+        <div className="h-full overflow-hidden">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}

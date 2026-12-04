@@ -121,17 +121,17 @@ export function SummaryStats({
   return (
     <section
       className={cn(
-        'w-full rounded-[18px] border border-[#E6E0DD] bg-[#F9F7F6]/70 px-4 py-6 sm:px-6 sm:py-7',
+        'w-full rounded-[16px] border border-[#E6E0DD] bg-[#F9F7F6]/70 px-2.5 py-3 sm:px-3 sm:py-3.5',
         'backdrop-blur-sm',
         className
       )}
     >
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-[\'Bodoni Moda\',sans-serif] text-xl sm:text-2xl text-[#3E3E3E] tracking-tight">
             Pilot efficiency signals
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#7A7A7A]">
+          <p className="mt-0.5 text-[11px] sm:text-xs text-[#7A7A7A]">
             Ten NDAs, single sales motion. All metrics are directional only — not yet scale-safe.
           </p>
         </div>
